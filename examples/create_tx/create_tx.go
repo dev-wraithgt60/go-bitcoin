@@ -27,7 +27,12 @@ func main() {
 	opReturn2 := bitcoin.OpReturnData{[]byte("prefix2"), []byte("more example data")}
 
 	// Generate the TX
-	rawTx, err := bitcoin.CreateTx([]*bitcoin.Utxo{utxo}, []*bitcoin.PayToAddress{payTo}, []bitcoin.OpReturnData{opReturn1, opReturn2}, "L3VJH2hcRGYYG6YrbWGmsxQC1zyYixA82YjgEyrEUWDs4ALgk8Vu")
+	rawTx, err := bitcoin.CreateTx(
+		[]*bitcoin.Utxo{utxo},
+		[]*bitcoin.PayToAddress{payTo},
+		[]bitcoin.OpReturnData{opReturn1, opReturn2},
+		"L3VJH2hcRGYYG6YrbWGmsxQC1zyYixA82YjgEyrEUWDs4ALgk8Vu",
+	)
 	if err != nil {
 		log.Printf("error occurred: %s", err.Error())
 		return
